@@ -45,7 +45,7 @@ bool DirectoryScanner::shouldScanDir(const fs::path& dir) const {
 
             if (dirStr == scanStr) return true;
 
-            // Count depth
+            // степень погружения в директории
             int depth = 0;
             fs::path current = dir;
             while (current != current.parent_path() && current.string() != scanStr) {
@@ -97,6 +97,6 @@ void DirectoryScanner::scanDirectory(const fs::path& dir, int currentLevel, std:
             }
         }
     } catch (const std::exception&) {
-        // Silently skip inaccessible directories
+        // да
     }
 }

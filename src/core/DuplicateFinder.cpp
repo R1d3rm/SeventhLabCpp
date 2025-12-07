@@ -6,12 +6,12 @@ DuplicateFinder::DuplicateFinder(std::shared_ptr<HashAlgorithm> algo, size_t blk
 
 void DuplicateFinder::setFiles(const std::vector<std::string>& fileList) {
     files = fileList;
-    // Sort files for consistent processing
+    // сортировка файлов
     std::sort(files.begin(), files.end());
 }
 
 void DuplicateFinder::findDuplicates() {
-    // Group files by their hash sequences
+    // Группировка файлов по их хешу
     std::map<std::vector<std::string>, std::vector<std::string>> hashGroups;
 
     for (const auto& file : files) {
@@ -19,7 +19,6 @@ void DuplicateFinder::findDuplicates() {
         hashGroups[fileHash].push_back(file);
     }
 
-    // Keep only duplicates (more than 1 file with same hash)
     for (const auto& [hashes, filePaths] : hashGroups) {
         if (filePaths.size() > 1) {
             duplicates[hashes] = filePaths;
@@ -42,7 +41,6 @@ std::vector<std::string> DuplicateFinder::computeFileHash(const std::string& fil
             const auto& block = reader.getBlock(i);
             std::vector<char> blockData(block.begin(), block.end());
             
-            // Pad block to blockSize if necessary
             if (blockData.size() < blockSize) {
                 blockData.resize(blockSize, '\0');
             }
@@ -51,7 +49,6 @@ std::vector<std::string> DuplicateFinder::computeFileHash(const std::string& fil
             blockHashes.push_back(hash);
         }
     } catch (const std::exception&) {
-        // Return empty hash on error
         blockHashes.clear();
     }
 
